@@ -1,0 +1,1 @@
+export { CatalogChangesProvider } from './CatalogChangesProvider';

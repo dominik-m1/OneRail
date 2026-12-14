@@ -1,0 +1,61 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', 'Segoe UI', Arial, sans-serif;
+  --color-brand: #246553;
+  --color-brand-dark: #183c35;
+  --color-brand-soft: #e8f1ec;
+  --color-accent: #bbdb96;
+  --color-canvas: #f7f8f6;
+  --color-ink: #202b28;
+  --color-muted: #63716b;
+  --color-line: #e3e8e2;
+  --color-danger: #b83232;
+  --color-danger-dark: #962626;
+  --color-danger-soft: #fdf0ed;
+}
+
+@layer base {
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  button,
+  select {
+    cursor: pointer;
+  }
+  button:disabled,
+  select:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-brand);
+    outline-offset: 3px;
+  }
+  dialog::backdrop {
+    background: rgb(16 35 29 / 50%);
+    backdrop-filter: blur(2px);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  .control {
+    @apply block min-h-11 w-full rounded-xl border border-line bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 disabled:cursor-not-allowed disabled:bg-canvas disabled:opacity-70;
+  }
+  .control[aria-invalid='true'] {
+    border-color: var(--color-danger);
+  }
+}
